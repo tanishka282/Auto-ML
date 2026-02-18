@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results</title>
+</head>
+<body style="background-color: rgb(12, 191, 191);">
+    <h1 style="font-size: 70px;font-weight: bold; text-shadow: 3px 3px brown; margin-left: 620px;">Analysis Results</h1>
+    <p style="font-size: 33px; font-weight: bold; margin-left: 670px; color:rgb(65, 9, 117);">Problem Type: {{ problem_type }}</p>
+    {% if problem_type == 'classification' %}
+        <h2 style="font-size: 28px;  font-weight: bold; margin-left: 670px;">Model Accuracies:</h2>
+        <ul style="font-style: italic;font-weight: bold;font-size: 23px ;margin-left: 700px;">
+            {% for model, accuracy in results.items() %}
+                <li style="color:green">{{ model }}: {{ accuracy }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <a href="/"  style="font-size: 50px; margin:25px 197px; color:red">Upload another file</a>
+</body>
+</html>
